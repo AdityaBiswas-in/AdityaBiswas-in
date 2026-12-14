@@ -171,24 +171,28 @@
     <img src="https://skillicons.dev/icons?i=linkedin" height="42" alt="LinkedIn" />
   </a>
   &nbsp;&nbsp;
-  <a href="https://adityabiswas-in.github.io/AdityaBiswas_Portfolio" target="_blank">
-    <img src="https://img.icons8.com/color/48/domain--v1.png" height="42" alt="Portfolio" />
-  </a>
-  &nbsp;&nbsp;
-  <a href="https://github.com/AdityaBiswas-in" target="_blank">
-    <img src="https://skillicons.dev/icons?i=github" height="42" alt="GitHub" />
-  </a>
-  &nbsp;&nbsp;
-  <a href="https://x.com/i_AdityaBiswas" target="_blank">
+  <a href="https://x.com/AdityaBiswas_in" target="_blank">
     <img src="https://img.icons8.com/color/48/twitterx--v1.png" height="42" alt="X (Twitter)" />
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://www.reddit.com/user/AdityaBiswas-in/" target="_blank">
+    <img src="https://img.icons8.com/color/48/reddit.png" height="42" alt="Reddit" />
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://discord.com/users/840230264822038578" target="_blank">
+    <img src="https://skillicons.dev/icons?i=discord" height="42" alt="Discord" />
   </a>
   &nbsp;&nbsp;
   <a href="https://www.instagram.com/adityabiswas_/" target="_blank">
     <img src="https://skillicons.dev/icons?i=instagram" height="42" alt="Instagram" />
   </a>
   &nbsp;&nbsp;
-  <a href="https://discord.com/channels/@me" target="_blank">
-    <img src="https://skillicons.dev/icons?i=discord" height="42" alt="Discord" />
+  <a href="https://www.facebook.com/profile.php?id=100070387002576" target="_blank">
+    <img src="https://img.icons8.com/color/48/facebook-new.png" height="42" alt="Facebook" />
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://adityabiswas-in.github.io/AdityaBiswas_Portfolio/" target="_blank">
+    <img src="https://img.icons8.com/color/48/domain--v1.png" height="42" alt="Portfolio" />
   </a>
   &nbsp;&nbsp;
   <a href="mailto:i.aditya.biswas@gmail.com" target="_blank">
@@ -198,6 +202,7 @@
 
 <br/>
 
+<div align="center">
   <!-- Footer Banner -->
   <img src="./assets/footer.svg" width="100%" alt="Footer Banner"/>
 </div>

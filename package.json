@@ -2,6 +2,7 @@
   "name": "adityabiswas-in-profile",
   "version": "1.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "scripts": {
     "fetch": "node profile/fetch.mjs",

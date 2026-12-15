@@ -78,11 +78,6 @@ async function renderHeader(mode, config, avatarBytes) {
   for (let row = 0; row < 40; row++) {
     for (let col = 0; col < 40; col++) {
       const lum = avatarBytes[row * 40 + col]; // 0 (black) .. 255 (white)
-      // Distance from center for soft circular/vignette fade on edges
-      const dx = (col - 19.5) / 20;
-      const dy = (row - 19.5) / 20;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist > 1.08) continue;
 
       let shadeIdx;
       if (mode === 'light') {

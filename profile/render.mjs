@@ -77,6 +77,10 @@ async function renderHeader(mode, config, avatarBytes) {
   let avatarRects = '';
   for (let row = 0; row < 40; row++) {
     for (let col = 0; col < 40; col++) {
+      const dx = (col - 19.5) / 19.5;
+      const dy = (row - 19.5) / 19.5;
+      if (dx * dx + dy * dy > 1.0) continue;
+
       const lum = avatarBytes[row * 40 + col]; // 0 (black) .. 255 (white)
 
       let shadeIdx;
@@ -154,8 +158,16 @@ async function renderHeader(mode, config, avatarBytes) {
     .sweep { animation: sweepBeam ${CYCLE}s ease-in-out infinite; }
   `;
 
+  const avatarSize = 39 * step + cell;
+  const avatarCx = (startX + avatarSize / 2).toFixed(1);
+  const avatarCy = (startY + avatarSize / 2).toFixed(1);
+  const avatarR = (avatarSize / 2 + 4).toFixed(1);
+  const avatarOuterR = (avatarSize / 2 + 9).toFixed(1);
+
   const body = `
     ${cardFrame(w, h, p, `@${config.username}`, 'PROFILE // 2026')}
+    <circle cx="${avatarCx}" cy="${avatarCy}" r="${avatarOuterR}" fill="none" stroke="${p.border}" stroke-width="1"/>
+    <circle cx="${avatarCx}" cy="${avatarCy}" r="${avatarR}" fill="${p.cardAlt}" stroke="${p.squares[3]}" stroke-width="2.5"/>
     <g>${avatarRects}</g>
     <g clip-path="url(#nameClip)">
       <clipPath id="nameClip"><rect x="440" y="70" width="800" height="160" rx="8"/></clipPath>

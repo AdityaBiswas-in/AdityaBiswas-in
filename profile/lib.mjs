@@ -118,6 +118,32 @@ const FALLBACK_ICONS = {
   openjdk: '<path d="M12 2L4 6.5v11L12 22l8-4.5v-11L12 2zm0 2.3l5.7 3.2L12 10.7 6.3 7.5 12 4.3zm-6 5l5 2.8v6.6l-5-2.8V9.3zm7 9.4v-6.6l5-2.8v6.6l-5 2.8z"/>',
 };
 
+const FALLBACK_COLORS = {
+  vscode: '007ACC',
+  linkedin: '0A66C2',
+  globe: '38BDF8',
+  openjdk: 'ED8B00',
+};
+
+function hexLuminance(hex) {
+  const clean = hex.replace('#', '');
+  const r = parseInt(clean.slice(0, 2), 16) / 255;
+  const g = parseInt(clean.slice(2, 4), 16) / 255;
+  const b = parseInt(clean.slice(4, 6), 16) / 255;
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+export function getIconBrandColor(slug, fallbackColor, mode = 'dark') {
+  const key = SLUG_ALIASES[slug];
+  const icon = key ? simpleIcons[key] : null;
+  const rawHex = icon?.hex || FALLBACK_COLORS[slug];
+  if (!rawHex) return fallbackColor;
+  const lum = hexLuminance(rawHex);
+  if (mode === 'dark' && lum < 0.07) return '#FBF3EC';
+  if (mode === 'light' && lum > 0.88) return fallbackColor;
+  return `#${rawHex}`;
+}
+
 export function getIconSvg(slug, x, y, size, color) {
   const key = SLUG_ALIASES[slug];
   const icon = key ? simpleIcons[key] : null;

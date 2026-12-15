@@ -32,8 +32,8 @@
   
   
   
-    <rect x="18" y="22" width="48" height="48" rx="10" fill="#1C0E10" stroke="#2E1A1C" stroke-width="1"/>
-    <g transform="translate(30, 34) scale(1.0000)"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill="#FF5A5E"/></g>
+    <rect x="18" y="22" width="48" height="48" rx="10" fill="#1C0E10" stroke="#FBF3EC" stroke-opacity="0.45" stroke-width="1.2"/>
+    <g transform="translate(30, 34) scale(1.0000)"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill="#FBF3EC"/></g>
     <text x="80" y="42" class="mono" font-size="14.5" font-weight="700" fill="#FBF3EC">X</text>
     <text x="80" y="64" class="mono" font-size="11.5" fill="#A98F8B">@AdityaBiswas_in</text>
   

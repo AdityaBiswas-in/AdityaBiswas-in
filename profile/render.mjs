@@ -7,6 +7,7 @@ import {
   PIXEL_FONT_5X7,
   embedFontCss,
   escapeXml,
+  getIconBrandColor,
   getIconSvg,
   sampleDataFallback,
   seededRandom,
@@ -265,10 +266,11 @@ async function renderStack(mode, config) {
     const x = startX + col * (tileW + gapX);
     const y = startY + row * (tileH + gapY);
     const delay = (idx * 0.1).toFixed(2);
+    const brandColor = getIconBrandColor(item.slug, p.text, mode);
     tilesSvg += `
       <g class="tile" style="animation-delay:${delay}s">
-        <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="10" fill="${p.cardAlt}" stroke="${p.border}" stroke-width="1"/>
-        ${getIconSvg(item.slug, x + (tileW - 34) / 2, y + 20, 34, p.text)}
+        <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="10" fill="${p.cardAlt}" stroke="${brandColor}" stroke-opacity="0.35" stroke-width="1.2"/>
+        ${getIconSvg(item.slug, x + (tileW - 34) / 2, y + 20, 34, brandColor)}
         <text x="${x + tileW / 2}" y="${y + 82}" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="${p.text}">${escapeXml(item.name)}</text>
       </g>
     `;
@@ -605,10 +607,11 @@ async function renderLinkCard(mode, link) {
   const h = 92;
   const usedText = `${link.label} ${link.handle}`;
   const fontCss = await embedFontCss(usedText);
+  const brandColor = getIconBrandColor(link.slug, p.accentBright, mode);
   const body = `
     ${cardFrame(w, h, p, '', '')}
-    <rect x="18" y="22" width="48" height="48" rx="10" fill="${p.cardAlt}" stroke="${p.border}" stroke-width="1"/>
-    ${getIconSvg(link.slug, 30, 34, 24, p.accentBright)}
+    <rect x="18" y="22" width="48" height="48" rx="10" fill="${p.cardAlt}" stroke="${brandColor}" stroke-opacity="0.45" stroke-width="1.2"/>
+    ${getIconSvg(link.slug, 30, 34, 24, brandColor)}
     <text x="80" y="42" class="mono" font-size="14.5" font-weight="700" fill="${p.text}">${escapeXml(link.label)}</text>
     <text x="80" y="64" class="mono" font-size="11.5" fill="${p.secondary}">${escapeXml(link.handle)}</text>
   `;

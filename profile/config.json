@@ -1,0 +1,122 @@
+{
+  "username": "AdityaBiswas-in",
+  "name": "ADITYA",
+  "role": "Software & Web Developer building clean, responsive web experiences",
+  "location": "KOLKATA, INDIA",
+  "about": [
+    {
+      "message": "Building interactive web apps, creative UI & APIs",
+      "date": "today"
+    },
+    {
+      "message": "Deepening TypeScript, React & Python full-stack skills",
+      "date": "this week"
+    },
+    {
+      "message": "Shipped Developer Portfolio & Management Dashboard",
+      "date": "last month"
+    },
+    {
+      "message": "Started crafting modern web experiences on GitHub",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "HTML5", "slug": "html5" },
+    { "name": "CSS3", "slug": "css" },
+    { "name": "JavaScript", "slug": "javascript" },
+    { "name": "TypeScript", "slug": "typescript" },
+    { "name": "React", "slug": "react" },
+    { "name": "Python", "slug": "python" },
+    { "name": "Java", "slug": "openjdk" },
+    { "name": "C", "slug": "c" },
+    { "name": "PHP", "slug": "php" },
+    { "name": "MySQL", "slug": "mysql" },
+    { "name": "Git", "slug": "git" },
+    { "name": "GitHub", "slug": "github" },
+    { "name": "VS Code", "slug": "vscode" },
+    { "name": "Vercel", "slug": "vercel" },
+    { "name": "Netlify", "slug": "netlify" },
+    { "name": "Figma", "slug": "figma" }
+  ],
+  "projects": [
+    {
+      "name": "AdityaBiswas_Portfolio",
+      "url": "https://github.com/AdityaBiswas-in/AdityaBiswas_Portfolio",
+      "description": "Developer portfolio with 3D animations, project showcase, and email contact form.",
+      "language": "CSS",
+      "tags": ["HTML", "CSS", "JavaScript"]
+    },
+    {
+      "name": "Collage-Management-Dashboard",
+      "url": "https://github.com/AdityaBiswas-in/AdityaBiswas_Collage-Management-Dashboard",
+      "description": "Web-based college admin dashboard for attendance, notices, exams, and fee tracking.",
+      "language": "JavaScript",
+      "tags": ["Dashboard", "UI", "Web"]
+    },
+    {
+      "name": "AdityaBiswas_AuraBeats",
+      "url": "https://github.com/AdityaBiswas-in/AdityaBiswas_AuraBeats",
+      "description": "Responsive music player with interactive playlist, progress bar, and volume controls.",
+      "language": "JavaScript",
+      "tags": ["Audio", "HTML", "CSS"]
+    },
+    {
+      "name": "AdityaBiswas_Archive",
+      "url": "https://github.com/AdityaBiswas-in/AdityaBiswas_Archive",
+      "description": "Responsive e-commerce storefront featuring product listings, cart, and smooth checkout.",
+      "language": "HTML",
+      "tags": ["E-Commerce", "UI", "JS"]
+    }
+  ],
+  "links": [
+    {
+      "label": "LinkedIn",
+      "handle": "/in/iadityabiswas",
+      "url": "https://www.linkedin.com/in/iadityabiswas/",
+      "slug": "linkedin"
+    },
+    {
+      "label": "X",
+      "handle": "@AdityaBiswas_in",
+      "url": "https://x.com/AdityaBiswas_in",
+      "slug": "x"
+    },
+    {
+      "label": "Reddit",
+      "handle": "u/AdityaBiswas-in",
+      "url": "https://www.reddit.com/user/AdityaBiswas-in/",
+      "slug": "reddit"
+    },
+    {
+      "label": "Discord",
+      "handle": "AdityaBiswas",
+      "url": "https://discord.com/users/840230264822038578",
+      "slug": "discord"
+    },
+    {
+      "label": "Instagram",
+      "handle": "@adityabiswas_",
+      "url": "https://www.instagram.com/adityabiswas_/",
+      "slug": "instagram"
+    },
+    {
+      "label": "Facebook",
+      "handle": "Aditya Biswas",
+      "url": "https://www.facebook.com/profile.php?id=100070387002576",
+      "slug": "facebook"
+    },
+    {
+      "label": "Portfolio",
+      "handle": "adityabiswas-in.github.io",
+      "url": "https://adityabiswas-in.github.io/AdityaBiswas_Portfolio/",
+      "slug": "globe"
+    },
+    {
+      "label": "Email",
+      "handle": "i.aditya.biswas@gmail.com",
+      "url": "mailto:i.aditya.biswas@gmail.com",
+      "slug": "gmail"
+    }
+  ]
+}

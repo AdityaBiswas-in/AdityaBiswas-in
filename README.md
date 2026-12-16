@@ -121,25 +121,4 @@
   <img src="./profile/cards/footer-dark.svg" width="100%" alt="Git Push Origin Main Footer" />
 </picture>
 
-<p align="center">
-  <a href="https://github.com/AdityaBiswas-in/AdityaBiswas-in/actions/workflows/profile-cards.yml">
-    <img src="https://img.shields.io/badge/Switch_Theme-red%20(auto)-E1141A?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white" alt="Switch Theme" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/AdityaBiswas-in/AdityaBiswas-in/actions/workflows/profile-cards.yml"><img src="https://img.shields.io/badge/RED%20%E2%9C%93-E1141A?style=for-the-badge" alt="red theme" /></a>
-  <a href="https://github.com/AdityaBiswas-in/AdityaBiswas-in/actions/workflows/profile-cards.yml"><img src="https://img.shields.io/badge/cyan-06B6D4?style=flat-square" alt="cyan theme" /></a>
-  <a href="https://github.com/AdityaBiswas-in/AdityaBiswas-in/actions/workflows/profile-cards.yml"><img src="https://img.shields.io/badge/blue-3B82F6?style=flat-square" alt="blue theme" /></a>
-  <a href="https://github.com/AdityaBiswas-in/AdityaBiswas-in/actions/workflows/profile-cards.yml"><img src="https://img.shields.io/badge/violet-8B5CF6?style=flat-square" alt="violet theme" /></a>
-  <a href="https://github.com/AdityaBiswas-in/AdityaBiswas-in/actions/workflows/profile-cards.yml"><img src="https://img.shields.io/badge/emerald-10B981?style=flat-square" alt="emerald theme" /></a>
-  <a href="https://github.com/AdityaBiswas-in/AdityaBiswas-in/actions/workflows/profile-cards.yml"><img src="https://img.shields.io/badge/amber-F59E0B?style=flat-square" alt="amber theme" /></a>
-  <a href="https://github.com/AdityaBiswas-in/AdityaBiswas-in/actions/workflows/profile-cards.yml"><img src="https://img.shields.io/badge/rose-F43F5E?style=flat-square" alt="rose theme" /></a>
-  <a href="https://github.com/AdityaBiswas-in/AdityaBiswas-in/actions/workflows/profile-cards.yml"><img src="https://img.shields.io/badge/indigo-6366F1?style=flat-square" alt="indigo theme" /></a>
-  <a href="https://github.com/AdityaBiswas-in/AdityaBiswas-in/actions/workflows/profile-cards.yml"><img src="https://img.shields.io/badge/teal-14B8A6?style=flat-square" alt="teal theme" /></a>
-  <a href="https://github.com/AdityaBiswas-in/AdityaBiswas-in/actions/workflows/profile-cards.yml"><img src="https://img.shields.io/badge/orange-F97316?style=flat-square" alt="orange theme" /></a>
-  <a href="https://github.com/AdityaBiswas-in/AdityaBiswas-in/actions/workflows/profile-cards.yml"><img src="https://img.shields.io/badge/lime-84CC16?style=flat-square" alt="lime theme" /></a>
-  <a href="https://github.com/AdityaBiswas-in/AdityaBiswas-in/actions/workflows/profile-cards.yml"><img src="https://img.shields.io/badge/mono-94A3B8?style=flat-square" alt="mono theme" /></a>
-</p>
-
 </div>

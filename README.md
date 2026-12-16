@@ -121,4 +121,10 @@
   <img src="./profile/cards/footer-dark.svg" width="100%" alt="Git Push Origin Main Footer" />
 </picture>
 
+<p align="center">
+  <a href="https://github.com/AdityaBiswas-in/AdityaBiswas-in/actions/workflows/profile-cards.yml">
+    <img src="https://img.shields.io/badge/Switch_Theme-red%20(auto)-E1141A?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white" alt="Switch Theme" />
+  </a>
+</p>
+
 </div>

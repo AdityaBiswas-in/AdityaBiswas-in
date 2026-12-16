@@ -3,16 +3,18 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import {
-  PALETTES,
   PIXEL_FONT_5X7,
   embedFontCss,
   escapeXml,
   getIconBrandColor,
   getIconSvg,
+  getPalette,
   sampleDataFallback,
   seededRandom,
   shortHash,
 } from './lib.mjs';
+
+let activeTheme = 'red';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -61,7 +63,7 @@ async function loadAvatarGrid() {
 }
 
 async function renderHeader(mode, config, avatarBytes) {
-  const p = PALETTES[mode];
+  const p = getPalette(activeTheme, mode);
   const w = 1280;
   const h = 420;
   const name = (config.name || 'ADITYA').toUpperCase().slice(0, 8);
@@ -185,7 +187,7 @@ async function renderHeader(mode, config, avatarBytes) {
 }
 
 async function renderAbout(mode, config) {
-  const p = PALETTES[mode];
+  const p = getPalette(activeTheme, mode);
   const w = 1280;
   const h = 300;
   const commits = config.about || [];
@@ -236,7 +238,7 @@ async function renderAbout(mode, config) {
 }
 
 async function renderStack(mode, config) {
-  const p = PALETTES[mode];
+  const p = getPalette(activeTheme, mode);
   const w = 1280;
   const h = 310;
   const stack = (config.stack || []).slice(0, 16);
@@ -284,7 +286,7 @@ async function renderStack(mode, config) {
 }
 
 async function renderStats(mode, data) {
-  const p = PALETTES[mode];
+  const p = getPalette(activeTheme, mode);
   const w = 630;
   const h = 320;
   const s = data.stats;
@@ -339,7 +341,7 @@ async function renderStats(mode, data) {
 }
 
 async function renderLanguages(mode, data) {
-  const p = PALETTES[mode];
+  const p = getPalette(activeTheme, mode);
   const w = 630;
   const h = 320;
   const raw = data.languages.slice(0, 6);
@@ -466,7 +468,7 @@ function computeStreaks(calendar) {
 }
 
 async function renderStreak(mode, data) {
-  const p = PALETTES[mode];
+  const p = getPalette(activeTheme, mode);
   const w = 1280;
   const h = 320;
   const st = computeStreaks(data.calendar);
@@ -535,7 +537,7 @@ async function renderStreak(mode, data) {
 }
 
 async function renderProjectsHeader(mode) {
-  const p = PALETTES[mode];
+  const p = getPalette(activeTheme, mode);
   const w = 1280;
   const h = 84;
   const fontCss = await embedFontCss('FEATURED PROJECTS SELECTED REPOSITORIES');
@@ -550,7 +552,7 @@ async function renderProjectsHeader(mode) {
 }
 
 async function renderProjectCard(mode, proj, idx) {
-  const p = PALETTES[mode];
+  const p = getPalette(activeTheme, mode);
   const w = 630;
   const h = 210;
   const usedText = `${proj.name} ${proj.description} ${proj.language} ${proj.tags.join(' ')}`;
@@ -602,7 +604,7 @@ async function renderProjectCard(mode, proj, idx) {
 }
 
 async function renderLinkCard(mode, link) {
-  const p = PALETTES[mode];
+  const p = getPalette(activeTheme, mode);
   const w = 300;
   const h = 92;
   const usedText = `${link.label} ${link.handle}`;
@@ -619,7 +621,7 @@ async function renderLinkCard(mode, link) {
 }
 
 async function renderFooter(mode) {
-  const p = PALETTES[mode];
+  const p = getPalette(activeTheme, mode);
   const w = 1280;
   const h = 130;
   const fontCss = await embedFontCss('$ git push origin main Everything up-to-date');
@@ -659,7 +661,10 @@ async function renderFooter(mode) {
   return wrapSvg(w, h, fontCss, extraCss, body, 'Git Push Footer');
 }
 
-function pictureTag(name, widthAttr, alt) {
+function pictureTag(name, widthAttr, alt, displayMode = 'auto') {
+  if (displayMode === 'dark' || displayMode === 'light') {
+    return `<img src="./profile/cards/${name}-${displayMode}.svg" width="${widthAttr}" alt="${escapeXml(alt)}" />`;
+  }
   return `<picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${name}-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./profile/cards/${name}-light.svg" />
@@ -667,13 +672,13 @@ function pictureTag(name, widthAttr, alt) {
 </picture>`;
 }
 
-function generateReadme(config) {
+function generateReadme(config, displayMode = 'auto') {
   const projectPairs = [];
   for (let i = 0; i < config.projects.length; i += 2) {
     const a = config.projects[i];
     const b = config.projects[i + 1];
     projectPairs.push(
-      `<p align="center">\n  <a href="${a.url}">${pictureTag(`project-${i + 1}`, '49%', a.name)}</a>\n  ${b ? `<a href="${b.url}">${pictureTag(`project-${i + 2}`, '49%', b.name)}</a>` : ''}\n</p>`
+      `<p align="center">\n  <a href="${a.url}">${pictureTag(`project-${i + 1}`, '49%', a.name, displayMode)}</a>\n  ${b ? `<a href="${b.url}">${pictureTag(`project-${i + 2}`, '49%', b.name, displayMode)}</a>` : ''}\n</p>`
     );
   }
 
@@ -681,33 +686,43 @@ function generateReadme(config) {
   for (let i = 0; i < config.links.length; i += 4) {
     const slice = config.links.slice(i, i + 4);
     const items = slice
-      .map((l, idx) => `  <a href="${l.url}">${pictureTag(`link-${i + idx + 1}`, '23%', l.label)}</a>`)
+      .map((l, idx) => `  <a href="${l.url}">${pictureTag(`link-${i + idx + 1}`, '23%', l.label, displayMode)}</a>`)
       .join('\n');
     linkRows.push(`<p align="center">\n${items}\n</p>`);
   }
 
+  const themePalette = getPalette(activeTheme, displayMode === 'light' ? 'light' : 'dark');
+  const themeHex = themePalette.accent.replace('#', '');
+  const workflowUrl = `https://github.com/${config.username}/${config.username}/actions/workflows/profile-cards.yml`;
+
   return `<div align="center">
 
-${pictureTag('header', '100%', `${config.name} Header Card`)}
+${pictureTag('header', '100%', `${config.name} Header Card`, displayMode)}
 
-${pictureTag('about', '100%', 'About Me Git Log')}
+${pictureTag('about', '100%', 'About Me Git Log', displayMode)}
 
-${pictureTag('stack', '100%', 'Tech Stack and Toolbelt')}
+${pictureTag('stack', '100%', 'Tech Stack and Toolbelt', displayMode)}
 
 <p align="center">
-  ${pictureTag('stats', '49%', 'GitHub Stats')}
-  ${pictureTag('languages', '49%', 'Top Languages')}
+  ${pictureTag('stats', '49%', 'GitHub Stats', displayMode)}
+  ${pictureTag('languages', '49%', 'Top Languages', displayMode)}
 </p>
 
-${pictureTag('streak', '100%', 'Contribution Streak')}
+${pictureTag('streak', '100%', 'Contribution Streak', displayMode)}
 
-${pictureTag('projects-header', '100%', 'Featured Projects')}
+${pictureTag('projects-header', '100%', 'Featured Projects', displayMode)}
 
 ${projectPairs.join('\n\n')}
 
 ${linkRows.join('\n\n')}
 
-${pictureTag('footer', '100%', 'Git Push Origin Main Footer')}
+${pictureTag('footer', '100%', 'Git Push Origin Main Footer', displayMode)}
+
+<p align="center">
+  <a href="${workflowUrl}">
+    <img src="https://img.shields.io/badge/Switch_Theme-${encodeURIComponent(`${activeTheme} (${displayMode})`)}-${themeHex}?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white" alt="Switch Theme" />
+  </a>
+</p>
 
 </div>
 `;
@@ -715,6 +730,8 @@ ${pictureTag('footer', '100%', 'Git Push Origin Main Footer')}
 
 async function main() {
   const config = JSON.parse(await fs.readFile(CONFIG_PATH, 'utf8'));
+  activeTheme = process.env.PROFILE_THEME || config.theme || 'red';
+  const displayMode = process.env.PROFILE_MODE || config.mode || 'auto';
   let data;
   try {
     const raw = await fs.readFile(DATA_PATH, 'utf8');
@@ -751,7 +768,7 @@ async function main() {
     }
   }
 
-  await fs.writeFile(path.join(ROOT_DIR, 'README.md'), generateReadme(config), 'utf8');
+  await fs.writeFile(path.join(ROOT_DIR, 'README.md'), generateReadme(config, displayMode), 'utf8');
   console.log(`Rendered ${8 + config.projects.length + config.links.length} card pairs into profile/cards/ and updated README.md`);
 }
 

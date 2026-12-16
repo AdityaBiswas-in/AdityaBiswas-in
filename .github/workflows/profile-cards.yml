@@ -16,6 +16,12 @@ on:
           - violet
           - emerald
           - amber
+          - rose
+          - indigo
+          - teal
+          - orange
+          - lime
+          - mono
       mode:
         description: 'Display mode (auto follows visitor GitHub theme)'
         required: false

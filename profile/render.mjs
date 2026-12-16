@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import {
   PIXEL_FONT_5X7,
+  THEMES,
   embedFontCss,
   escapeXml,
   getIconBrandColor,
@@ -695,6 +696,16 @@ function generateReadme(config, displayMode = 'auto') {
   const themeHex = themePalette.accent.replace('#', '');
   const workflowUrl = `https://github.com/${config.username}/${config.username}/actions/workflows/profile-cards.yml`;
 
+  const themePills = Object.keys(THEMES)
+    .map((t) => {
+      const hex = getPalette(t, 'dark').accent.replace('#', '');
+      const isCurrent = t === activeTheme;
+      const label = isCurrent ? `${t.toUpperCase()} ✓` : t;
+      const style = isCurrent ? 'for-the-badge' : 'flat-square';
+      return `<a href="${workflowUrl}"><img src="https://img.shields.io/badge/${encodeURIComponent(label)}-${hex}?style=${style}" alt="${escapeXml(t)} theme" /></a>`;
+    })
+    .join('\n  ');
+
   return `<div align="center">
 
 ${pictureTag('header', '100%', `${config.name} Header Card`, displayMode)}
@@ -722,6 +733,10 @@ ${pictureTag('footer', '100%', 'Git Push Origin Main Footer', displayMode)}
   <a href="${workflowUrl}">
     <img src="https://img.shields.io/badge/Switch_Theme-${encodeURIComponent(`${activeTheme} (${displayMode})`)}-${themeHex}?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white" alt="Switch Theme" />
   </a>
+</p>
+
+<p align="center">
+  ${themePills}
 </p>
 
 </div>

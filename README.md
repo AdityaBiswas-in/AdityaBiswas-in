@@ -44,12 +44,12 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/AdityaBiswas-in/AdityaBiswas_Portfolio"><picture>
+  <a href="https://adityabiswas-in.github.io/AdityaBiswas_Portfolio/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-1-light.svg" />
   <img src="./profile/cards/project-1-dark.svg" width="49%" alt="AdityaBiswas_Portfolio" />
 </picture></a>
-  <a href="https://github.com/AdityaBiswas-in/AdityaBiswas_Collage-Management-Dashboard"><picture>
+  <a href="https://adityabiswas-in.github.io/AdityaBiswas_Collage-Management-Dashboard/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-2-light.svg" />
   <img src="./profile/cards/project-2-dark.svg" width="49%" alt="Collage-Management-Dashboard" />
@@ -57,12 +57,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AdityaBiswas-in/AdityaBiswas_AuraBeats"><picture>
+  <a href="https://adityabiswas-in.github.io/AdityaBiswas_AuraBeats/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-3-light.svg" />
   <img src="./profile/cards/project-3-dark.svg" width="49%" alt="AdityaBiswas_AuraBeats" />
 </picture></a>
-  <a href="https://github.com/AdityaBiswas-in/AdityaBiswas_Archive"><picture>
+  <a href="https://the-archive-luxury.netlify.app/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-4-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-4-light.svg" />
   <img src="./profile/cards/project-4-dark.svg" width="49%" alt="AdityaBiswas_Archive" />

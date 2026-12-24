@@ -596,7 +596,7 @@ async function renderProjectCard(mode, proj, idx) {
     <text x="28" y="84" class="mono" font-size="13" fill="${p.secondary}">${escapeXml(lines[0] || '')}</text>
     <text x="28" y="108" class="mono" font-size="13" fill="${p.secondary}">${escapeXml(lines[1] || '')}</text>
     ${tagsSvg}
-    <text x="602" y="172" text-anchor="end" class="mono" font-size="12" font-weight="700" fill="${p.accentBright}">OPEN REPO -&gt;</text>
+    <text x="602" y="172" text-anchor="end" class="mono" font-size="12" font-weight="700" fill="${p.accentBright}">OPEN DEMO -&gt;</text>
   `;
   return wrapSvg(w, h, fontCss, extraCss, body, proj.name);
 }

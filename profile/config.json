@@ -42,28 +42,28 @@
   "projects": [
     {
       "name": "AdityaBiswas_Portfolio",
-      "url": "https://github.com/AdityaBiswas-in/AdityaBiswas_Portfolio",
+      "url": "https://adityabiswas-in.github.io/AdityaBiswas_Portfolio/",
       "description": "Developer portfolio with 3D animations, project showcase, and email contact form.",
       "language": "CSS",
       "tags": ["HTML", "CSS", "JavaScript"]
     },
     {
       "name": "Collage-Management-Dashboard",
-      "url": "https://github.com/AdityaBiswas-in/AdityaBiswas_Collage-Management-Dashboard",
+      "url": "https://adityabiswas-in.github.io/AdityaBiswas_Collage-Management-Dashboard/",
       "description": "Web-based college admin dashboard for attendance, notices, exams, and fee tracking.",
       "language": "JavaScript",
       "tags": ["Dashboard", "UI", "Web"]
     },
     {
       "name": "AdityaBiswas_AuraBeats",
-      "url": "https://github.com/AdityaBiswas-in/AdityaBiswas_AuraBeats",
+      "url": "https://adityabiswas-in.github.io/AdityaBiswas_AuraBeats/",
       "description": "Responsive music player with interactive playlist, progress bar, and volume controls.",
       "language": "JavaScript",
       "tags": ["Audio", "HTML", "CSS"]
     },
     {
       "name": "AdityaBiswas_Archive",
-      "url": "https://github.com/AdityaBiswas-in/AdityaBiswas_Archive",
+      "url": "https://the-archive-luxury.netlify.app/",
       "description": "Responsive e-commerce storefront featuring product listings, cart, and smooth checkout.",
       "language": "HTML",
       "tags": ["E-Commerce", "UI", "JS"]
